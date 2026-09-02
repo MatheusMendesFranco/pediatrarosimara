@@ -2,7 +2,7 @@
 
 Landing page de agendamento por WhatsApp com HTML no servidor. A configuração editorial permanece em revisão (`noindex`), embora a instância Sites tenha acesso público. Consulte `CONTENT_AND_DATA_PENDING.md` para as confirmações pendentes.
 
-**Deploy na Hostinger:** siga [HOSTINGER_DEPLOYMENT.md](HOSTINGER_DEPLOYMENT.md). Use o script `build:hostinger`, saída `dist/standalone` e entrada `dist/standalone/server.js` no hPanel.
+**Deploy na Hostinger:** siga [HOSTINGER_DEPLOYMENT.md](HOSTINGER_DEPLOYMENT.md). Use o script `build:hostinger`, saída `.next` e entrada `.next/server.js` no hPanel. O build também preserva o pacote original em `dist/standalone`.
 
 ## Stack
 
@@ -44,7 +44,7 @@ npm run test:hostinger
 npm run start:hostinger
 ```
 
-O teste da Hostinger copia o pacote para uma pasta temporária fora do repositório, inicia o servidor e verifica páginas, arquivos estáticos, compressão, cabeçalhos e bloqueio de arquivos internos. Não depende do `node_modules` do projeto.
+Os testes da Hostinger copiam cada pacote (`.next` e `dist/standalone`) para uma pasta temporária fora do repositório, iniciam o servidor e verificam páginas, arquivos estáticos, compressão, cabeçalhos e bloqueio de arquivos internos. Não dependem do `node_modules` do projeto.
 
 Para QA em Sites, usar o preview supervisionado. `scripts/prepare-visual-qa.mjs` cria um harness temporário com HTML de produção e CSS real em 320/390/768/1280px, sem hidratação do framework. Remover os arquivos gerados em `public/__qa` antes do build de entrega.
 

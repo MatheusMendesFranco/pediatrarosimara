@@ -6,7 +6,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-test("Hostinger package starts outside the repository and serves the complete site", { timeout: 30_000 }, async (t) => {
+for (const output of ["dist/standalone", ".next"]) {
+test(`Hostinger ${output} starts outside the repository and serves the complete site`, { timeout: 30_000 }, async (t) => {
   const temporary = await mkdtemp(join(tmpdir(), "rosimara-hostinger-"));
   let server;
   t.after(async () => {
@@ -23,7 +24,7 @@ test("Hostinger package starts outside the repository and serves the complete si
   // Isolate the output so missing modules cannot resolve from the source's
   // node_modules. Hostinger must be able to run just this directory.
   const app = join(temporary, "app");
-  await cp(new URL("../../dist/standalone/", import.meta.url), app, { recursive: true });
+  await cp(new URL(`../../${output}/`, import.meta.url), app, { recursive: true });
   server = spawn(process.execPath, [join(app, "server.js")], {
     cwd: temporary,
     env: { ...process.env, NODE_ENV: "production", NODE_PATH: "", HOST: "127.0.0.1", PORT: "0", VINEXT_TRUST_PROXY: "1" },
@@ -86,3 +87,4 @@ test("Hostinger package starts outside the repository and serves the complete si
     await response.arrayBuffer();
   }
 });
+}

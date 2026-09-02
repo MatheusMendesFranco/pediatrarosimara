@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "dist", ".sites-runtime", ".wrangler"]
+  "exclude": ["node_modules", "dist", ".next", ".sites-runtime", ".wrangler"]
 }

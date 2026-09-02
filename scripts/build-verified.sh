@@ -30,3 +30,8 @@ timeout \
   --kill-after="${SITES_BUILD_KILL_AFTER:-10s}" \
   "${SITES_BUILD_TIMEOUT:-3m}" \
   "${vinext}" build
+
+# Keep a complete Node package at the directory already configured in hPanel.
+if [[ "${DEPLOY_TARGET:-}" == "hostinger" ]]; then
+  node "${script_dir}/copy-hostinger-output.mjs"
+fi

@@ -13,12 +13,14 @@ Na aplicação Node.js conectada ao repositório `MatheusMendesFranco/pediatraro
 | Root directory | `/` (raiz do repositório) |
 | Build script | `build:hostinger` |
 | Comando, se o painel pedir o comando completo | `npm run build:hostinger` |
-| Output directory | `dist/standalone` |
-| Entry file, relativo à raiz da aplicação | `dist/standalone/server.js` |
+| Output directory | `.next` |
+| Entry file, relativo à raiz da aplicação | `.next/server.js` |
 
-O painel armazena esses campos fora do GitHub: enviar código não muda uma configuração antiga de saída `.next`. Após salvar os campos, execute **Redeploy** usando o commit mais recente.
+O build agora copia o pacote standalone completo para `.next`, atendendo à pasta que já estava configurada no painel. Após conferir o script e o arquivo de entrada, execute **Redeploy** usando o commit mais recente.
 
-Escolha o tipo `Other` porque a implementação usa Vinext. O preset Next.js pode procurar `.next`, enquanto o preset Vite estático não inicia o servidor que renderiza as páginas.
+Escolha o tipo `Other` porque a implementação usa Vinext. A pasta `.next` contém um servidor Node.js completo; ela não transforma o pacote em um build nativo Next.js nem deve ser servida como arquivos estáticos. O arquivo de entrada é `.next/server.js`.
+
+Se você já alterou o painel para saída `dist/standalone` e entrada `dist/standalone/server.js`, essa combinação continua funcionando. Use sempre a pasta e a entrada correspondentes.
 
 ## Ambiente de execução
 
@@ -40,6 +42,7 @@ Não há banco de dados, chave de API ou segredo obrigatório para esta landing 
 2. Usa o ambiente Node.js do Vinext sem carregar o plugin de execução Cloudflare.
 3. Reutiliza `worker/index.ts` como handler HTTP, preservando cabeçalhos de segurança e a lógica de redirecionamento canônico.
 4. Gera `dist/standalone/server.js`, `dist/standalone/dist/client`, `dist/standalone/dist/server` e as dependências necessárias em `dist/standalone/node_modules`.
+5. Depois que o build termina com sucesso, `scripts/build-verified.sh` executa `scripts/copy-hostinger-output.mjs`: valida os arquivos essenciais, substitui a saída anterior `.next` e copia todo o pacote para ela, incluindo servidor, assets e dependências. O build falha se o pacote estiver incompleto ou a cópia falhar.
 
 O script padrão `npm run build` continua disponível para Cloudflare/Sites. Não há alteração de copy, endereço, telefone ou links nesta adaptação.
 
@@ -61,10 +64,10 @@ npm run start:hostinger
 Também é possível iniciar diretamente:
 
 ```sh
-node dist/standalone/server.js
+node .next/server.js
 ```
 
-O teste HTTP roda uma cópia isolada do pacote. Verifica início do processo, home, contato, privacidade, termos, robots, sitemap, CSS, JavaScript, favicon, compressão Brotli, cabeçalhos de segurança e resposta 404 para arquivos internos.
+Os testes HTTP rodam cópias isoladas de `.next` e `dist/standalone`. Verificam início do processo, home, contato, privacidade, termos, robots, sitemap, CSS, JavaScript, favicon, compressão Brotli, cabeçalhos de segurança e resposta 404 para arquivos internos.
 
 ## Pendências após o envio ao GitHub
 
