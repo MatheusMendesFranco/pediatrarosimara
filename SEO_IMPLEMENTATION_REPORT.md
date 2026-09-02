@@ -1,3 +1,5 @@
+> **Atualização de hospedagem — 2 de setembro de 2026:** a execução principal agora é Next.js nativo (`npm run build` → `.next`; `npm start`). O diagnóstico e as medições abaixo registram a implementação original em Vinext/Sites. Para a arquitetura e validação atuais da Hostinger, consulte [docs/HOSTINGER_MIGRATION_REPORT.md](docs/HOSTINGER_MIGRATION_REPORT.md) e [HOSTINGER_DEPLOYMENT.md](HOSTINGER_DEPLOYMENT.md). O conteúdo, os dados editoriais e o plano de SEO foram preservados.
+
 # Implementação, auditoria e operação — Dra. Rosimara Franco
 
 Data da implementação: 1º de setembro de 2026. Documento técnico; não representa revisão clínica ou parecer jurídico. Dados profissionais e operacionais foram fornecidos pelo proprietário; os itens explicitamente pendentes não foram presumidos verdadeiros.

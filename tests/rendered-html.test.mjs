@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import test, {after} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {publicationErrors} from '../scripts/validate-publication.mjs';
-const {default:worker}=await import('../dist/server/index.js');
+import {startProductionServer} from './helpers/production-server.mjs';
+const server=await startProductionServer();
+after(()=>server.stop());
 const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
-const get=path=>worker.fetch(new Request(`https://test.invalid${path}`,{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},{waitUntil(){},passThroughOnException(){}});
+const get=path=>server.get(path,{headers:{accept:'text/html'}});
 let html;
 test('SSR home: one H1, Portuguese, truthful NAP and no invented credentials',async()=>{
  const res=await get('/');assert.equal(res.status,200);html=await res.text();

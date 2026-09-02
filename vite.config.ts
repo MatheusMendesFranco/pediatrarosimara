@@ -1,6 +1,5 @@
 import vinext from "vinext";
-import { defineConfig, type Plugin } from "vite";
-import { resolve } from "node:path";
+import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { sites } from "./build/sites-vite-plugin";
 
@@ -8,25 +7,6 @@ const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
 const { d1, r2 } = hostingConfig;
-const isHostinger = process.env.DEPLOY_TARGET === "hostinger";
-
-// The Node server accepts Worker-style fetch handlers. Reuse the existing
-// handler so security headers and canonical redirects match both runtimes.
-const nodeEntry: Plugin = {
-  name: "clinic:node-entry",
-  enforce: "post",
-  config() {
-    return {
-      environments: {
-        rsc: {
-          build: {
-            rolldownOptions: { input: { index: resolve("worker/index.ts") } },
-          },
-        },
-      },
-    };
-  },
-};
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
@@ -54,10 +34,6 @@ const localBindingConfig = {
 };
 
 export default defineConfig(async () => {
-  if (isHostinger) {
-    return { plugins: [vinext(), sites(), nodeEntry] };
-  }
-
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
   process.env.WRANGLER_WRITE_LOGS ??= "false";

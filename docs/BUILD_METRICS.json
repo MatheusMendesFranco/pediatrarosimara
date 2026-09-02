@@ -1,9 +1,9 @@
 {
-  "measuredAt": "2026-09-01T23:27:17.342Z",
+  "measuredAt": "2026-09-02T04:35:00.295Z",
   "scope": "Local build bytes and contrast; not Lighthouse or field Core Web Vitals",
   "html": {
-    "bytes": 74098,
-    "gzip": 11909
+    "bytes": 74049,
+    "gzip": 11912
   },
   "enhancement": {
     "bytes": 2932,
@@ -11,34 +11,44 @@
   },
   "assets": [
     {
-      "file": "Icon-Du9TqpuN.js",
-      "bytes": 1046,
-      "gzip": 640
+      "file": "/_next/static/chunks/0zot3xdipn1xc.css",
+      "bytes": 20961,
+      "gzip": 5035
     },
     {
-      "file": "framework-XU8gKkFC.js",
-      "bytes": 189752,
-      "gzip": 59015
+      "file": "/_next/static/chunks/0hlda1~upve6~.js",
+      "bytes": 17474,
+      "gzip": 6092
     },
     {
-      "file": "index-BCbgxiZk.js",
-      "bytes": 80840,
-      "gzip": 24361
+      "file": "/_next/static/chunks/03cnjj9mnzy_p.js",
+      "bytes": 200921,
+      "gzip": 50476
     },
     {
-      "file": "index-OmGNZqI_.css",
-      "bytes": 20937,
-      "gzip": 5037
+      "file": "/_next/static/chunks/07lhk_q6pmm3r.js",
+      "bytes": 227537,
+      "gzip": 71012
     },
     {
-      "file": "layout-segment-context-C2mBoQKC.js",
-      "bytes": 288,
-      "gzip": 228
+      "file": "/_next/static/chunks/turbopack-0ayepzscus92-.js",
+      "bytes": 10547,
+      "gzip": 4134
     },
     {
-      "file": "rolldown-runtime-S-ySWqyJ.js",
-      "bytes": 694,
-      "gzip": 422
+      "file": "/_next/static/chunks/0gei0d8pq-p_-.js",
+      "bytes": 1085,
+      "gzip": 654
+    },
+    {
+      "file": "/_next/static/chunks/0dbhjjzl8qfwv.js",
+      "bytes": 57909,
+      "gzip": 13828
+    },
+    {
+      "file": "/_next/static/chunks/03~yq9q893hmn.js",
+      "bytes": 112594,
+      "gzip": 39627
     }
   ],
   "contrast": [

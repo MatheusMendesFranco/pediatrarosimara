@@ -1,0 +1,153 @@
+{
+  "date": "2026-09-02",
+  "githubSourceBefore": "2ef176c8d89300089555ce0137170a02f8c764ca",
+  "runtime": "Native Next.js 16.2.6",
+  "nodeTested": [
+    "22.23.2",
+    "24.19.0"
+  ],
+  "buildCommand": "npm run build",
+  "startCommand": "npm start",
+  "outputDirectory": ".next",
+  "automatedTests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "protectedFiles": [
+    {
+      "file": "app/chatgpt-auth.ts",
+      "sha256": "17a965f8948b21510cdf8ecbd70c5fdf58100e10970463f6a8fd2cc4795f8044",
+      "unchanged": true
+    },
+    {
+      "file": "app/components/ui.tsx",
+      "sha256": "e4b215d3994ba465f244587b7aa33220e73bc263714d6e4ca3405bb8811afe1a",
+      "unchanged": true
+    },
+    {
+      "file": "app/contato/page.tsx",
+      "sha256": "f5d97db68fbf034e8e616ebded4a7e955c6b5de40d8cf0fa87d09ec8d7444ed9",
+      "unchanged": true
+    },
+    {
+      "file": "app/globals.css",
+      "sha256": "023a03c8efd3d5209d710313c9059492fbe32cf7d2f00d9b14eeee3e9c219bf9",
+      "unchanged": true
+    },
+    {
+      "file": "app/layout.tsx",
+      "sha256": "d2ae6ca6986ce38489c6931a9cf272ea8c6fd75c56fa5ee236083637e2f95157",
+      "unchanged": true
+    },
+    {
+      "file": "app/not-found.tsx",
+      "sha256": "7c044fa4347eafcbb3aeee273ef842b7e0431989c5ee14eb9af62d515df0bec0",
+      "unchanged": true
+    },
+    {
+      "file": "app/page.tsx",
+      "sha256": "0d802654e30afd8587ec30bf2c942309b6e627b6752da123fdecff0eb978bfaf",
+      "unchanged": true
+    },
+    {
+      "file": "app/privacidade/page.tsx",
+      "sha256": "50a2812b7131f07cf7d97beb741602d6d56d9df5f6d0702a4445a315648bda64",
+      "unchanged": true
+    },
+    {
+      "file": "app/robots.ts",
+      "sha256": "387aa6c37f2b83ca6e2c9a4a68a18df1de3783c253553b78232b8b1f8c13473f",
+      "unchanged": true
+    },
+    {
+      "file": "app/sitemap.ts",
+      "sha256": "25e7ea37846c1c2347cdfe6eb86c17ccef0dee7528abb36b2a4a7e3a66e03071",
+      "unchanged": true
+    },
+    {
+      "file": "app/termos/page.tsx",
+      "sha256": "d42f34914b5ecd172186a5fd1a0f45422ae740f1b961dbc2d8d32fcb3b11c66c",
+      "unchanged": true
+    },
+    {
+      "file": "config/site.json",
+      "sha256": "a7a6574760acef8b0e290a1b2b9ca6ac3076edc76ee10970239611fc49744ef1",
+      "unchanged": true
+    },
+    {
+      "file": "lib/site.ts",
+      "sha256": "d2dd2db88f345e7dd5e04bb250c9af9632195a8fd43213d78680f1d628c1931b",
+      "unchanged": true
+    },
+    {
+      "file": "public/favicon.svg",
+      "sha256": "701179e3158fbdcbb5721df5c4d958ddfe1037aedd11733bdb77a7fb916c5940",
+      "unchanged": true
+    },
+    {
+      "file": "public/site.js",
+      "sha256": "f6194fa1a22c0682ab5eef3f1d0112572672dc8ddf68f49be525dd264f0fdbf7",
+      "unchanged": true
+    }
+  ],
+  "renderedContentComparison": [
+    {
+      "path": "/",
+      "bodyTextEqual": true,
+      "linkDestinationsEqual": true,
+      "links": 27
+    },
+    {
+      "path": "/contato",
+      "bodyTextEqual": true,
+      "linkDestinationsEqual": true,
+      "links": 19
+    },
+    {
+      "path": "/privacidade",
+      "bodyTextEqual": true,
+      "linkDestinationsEqual": true,
+      "links": 16
+    },
+    {
+      "path": "/termos",
+      "bodyTextEqual": true,
+      "linkDestinationsEqual": true,
+      "links": 17
+    }
+  ],
+  "sizeMeasurements": {
+    "beforeHtml": {
+      "bytes": 74098,
+      "gzip": 11909
+    },
+    "afterHtml": {
+      "bytes": 74049,
+      "gzip": 11912
+    },
+    "beforeEnhancement": {
+      "bytes": 2932,
+      "gzip": 1150
+    },
+    "afterEnhancement": {
+      "bytes": 2932,
+      "gzip": 1150
+    }
+  },
+  "browser": {
+    "beforeWidths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "beforeOverflow": false,
+    "after": "Not completed: supervised preview failed to compile Next.js configuration in its restricted runtime; subsequent browser navigation rejected by automatic security review. No alternative browser surface used."
+  },
+  "pending": [
+    "Hostinger deployment and public domain",
+    "Public TLS/proxy/canonical validation",
+    "Lighthouse/PageSpeed and field Core Web Vitals",
+    "Post-migration browser hydration/visual checks"
+  ]
+}

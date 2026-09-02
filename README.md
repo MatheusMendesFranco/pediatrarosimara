@@ -1,67 +1,53 @@
 # Dra. Rosimara Franco — página institucional
 
-Landing page de agendamento por WhatsApp com HTML no servidor. A configuração editorial permanece em revisão (`noindex`), embora a instância Sites tenha acesso público. Consulte `CONTENT_AND_DATA_PENDING.md` para as confirmações pendentes.
+Landing page de agendamento por WhatsApp, agora com **Next.js nativo** como execução principal para Hostinger. HTML pré-renderizado, React 19 e TypeScript. A identidade visual e o conteúdo existentes foram preservados.
 
-**Deploy na Hostinger:** siga [HOSTINGER_DEPLOYMENT.md](HOSTINGER_DEPLOYMENT.md). Use o script `build:hostinger`, saída `.next` e entrada `.next/server.js` no hPanel. O build também preserva o pacote original em `dist/standalone`.
+## Hostinger
 
-## Stack
+**Next.js · Node 22.x · npm · `npm run build` · saída `.next` · início `npm start`.**
 
-React 19, TypeScript, Vinext (rotas Next.js App Router) e Vite 8. Dois destinos: Node.js standalone para Hostinger e Worker para Cloudflare/Sites. Dependências e lockfile preservados. Sem banco, formulário, upload, prontuário, agenda interna ou chatbot.
+A versão atual não requer `Other`, `dist/standalone`, `.next/server.js` ou variáveis para escolher o build. Veja [HOSTINGER_DEPLOYMENT.md](HOSTINGER_DEPLOYMENT.md) para raiz do projeto, GitHub/ZIP e reimplantação.
+
+```sh
+npm ci
+npm run build
+npm test
+npm run lint
+npm run typecheck
+npm start
+```
+
+O script de build executa o compilador do Next.js e valida seus manifests. Os testes iniciam o servidor real com `npm start`. Node mínimo 22.13.0; build e servidor validados em 22.23.2 e 24.19.0. Para desenvolvimento: `npm run dev`.
 
 ## Arquivos principais
 
-- `config/site.json`: dados, flags de confirmação e modo de publicação.
-- `lib/site.ts`: metadados, NAP e JSON-LD.
-- `app/page.tsx`, `app/components/ui.tsx`, `app/globals.css`: página e apresentação.
-- `public/site.js`: menu, animações e eventos locais.
-- `app/privacidade`, `app/termos`, `app/contato`: páginas reais.
-- `app/robots.ts`, `app/sitemap.ts`: indexação por ambiente.
-- `worker/index.ts`: segurança e redirecionamento de origens autorizadas.
-- `tests`: contratos de HTML, dados, rotas, privacidade e publicação.
-- `SEO_IMPLEMENTATION_REPORT.md`: auditoria, testes e plano operacional.
+- `app/page.tsx`, `app/components/ui.tsx`, `app/globals.css`: página, componentes e estilos preservados.
+- `public/site.js` e `public/favicon.svg`: interações/animações e favicon preservados.
+- `config/site.json`: dados e confirmações editoriais centralizados.
+- `lib/site.ts`: NAP, metadados e JSON-LD.
+- `app/privacidade`, `app/termos`, `app/contato`: páginas institucionais reais.
+- `app/robots.ts`, `app/sitemap.ts`: indexação por modo editorial.
+- `next.config.ts`, `lib/http-policy.mjs`, `proxy.ts`: execução Next.js, segurança e canonical.
+- `scripts/build-verified.sh`, `scripts/verify-next-output.mjs`: build padrão e verificação de `.next`.
+- `tests`: testes HTTP, conteúdo, publicação, privacidade e redirecionamentos.
+- [docs/HOSTINGER_MIGRATION_REPORT.md](docs/HOSTINGER_MIGRATION_REPORT.md): alterações, evidências e limites dos testes.
+- [docs/HOSTINGER_VALIDATION.json](docs/HOSTINGER_VALIDATION.json): hashes e resultados da migração.
+- [SEO_IMPLEMENTATION_REPORT.md](SEO_IMPLEMENTATION_REPORT.md): auditoria editorial, SEO e plano operacional.
 
-## Validar
+## Publicação editorial e privacidade
 
-Node >=22.13.0, Linux e npm. O script de instalação usa o lockfile e cache isolado.
+A configuração permanece em revisão: `publication.mode: preview`, HTML/HTTP com `noindex` e sitemap sem URLs. Confira `CONTENT_AND_DATA_PENDING.md` antes de habilitar indexação. Acesso público à página e indexação são controles diferentes.
 
-```sh
-npm run install:ci
-npm run lint
-npm run typecheck
-npm run build
-npm test
-node scripts/measure-build.mjs
-```
+Após confirmar domínio HTTPS, registros, copy, atendimento particular e responsáveis, ajuste `config/site.json`, rode `npm run check:publication` e reconstrua o projeto. Canonical e sitemap usam apenas a origem confirmada. Redirecionamentos 301 aceitam somente os hosts cadastrados e não confiam em `X-Forwarded-Host`.
 
-`npm test` testa o build existente: executar build antes depois de alterar código. O build também valida o estado editorial. Preservar `sites()` no Vite.
+Não há formulário, banco, prontuário, login, upload, chatbot ou rastreador externo ativo. `clinic:analytics` é um evento local sem rede, limitado a evento, caminho permitido e contexto. Uma futura integração GA4/GTM exige consentimento, política e CSP revisados. Clique no WhatsApp não confirma agendamento.
 
-Para validar o destino Hostinger:
+## Medição e comparação
 
-```sh
-npm run build:hostinger
-npm test
-npm run test:hostinger
-npm run start:hostinger
-```
+`node scripts/measure-build.mjs` mede bytes/gzip do HTML e dos ativos Next.js, sem simular Lighthouse ou Core Web Vitals. `node scripts/prepare-visual-qa.mjs` cria um harness temporário a partir do HTML de produção; remova `public/__qa` antes do build de entrega. Ele não substitui a validação da hidratação e da CSP no domínio real.
 
-Os testes da Hostinger copiam cada pacote (`.next` e `dist/standalone`) para uma pasta temporária fora do repositório, iniciam o servidor e verificam páginas, arquivos estáticos, compressão, cabeçalhos e bloqueio de arquivos internos. Não dependem do `node_modules` do projeto.
+## Compatibilidade com a publicação anterior
 
-Para QA em Sites, usar o preview supervisionado. `scripts/prepare-visual-qa.mjs` cria um harness temporário com HTML de produção e CSS real em 320/390/768/1280px, sem hidratação do framework. Remover os arquivos gerados em `public/__qa` antes do build de entrega.
+O destino Cloudflare/Sites fica disponível somente pelos comandos explícitos `npm run build:sites` e `npm run dev:sites`. O Worker, a identidade Sites e os pacotes associados foram preservados para não interromper essa publicação. Não selecione esses comandos na Hostinger.
 
-## Publicar
-
-Versionar, gerar o build do destino e publicar o mesmo código. `npm run build` preserva o destino Cloudflare/Sites; `npm run build:hostinger` gera o pacote autossuficiente Node.js. A URL temporária de hospedagem não é a canonical definitiva.
-
-Definir origem HTTPS sem barra final, query ou fragmento; confirmar CRM, copy, particular, responsável de dados e revisão legal; alterar `publication.mode` para `public`; validar; configurar DNS/TLS e hosts alternativos controlados; publicar; testar 200, 301, canonical, robots e sitemap por HTTP real. O redirecionamento não confia em X-Forwarded-Host.
-
-Em revisão: HTML/HTTP noindex e sitemap vazio. O controle de acesso é definido separadamente na hospedagem. `robots.txt` permite leitura do noindex. No modo público validado: canonical absoluta, indexação e sitemap de quatro URLs ativados juntos. Páginas legais têm canonical própria.
-
-Netlify/Vercel exigem adaptação validada do adapter ou exportação estática. O pacote Node.js da Hostinger requer execução de servidor; não deve ser publicado como uma pasta de arquivos estáticos.
-
-## Analytics, segurança e manutenção
-
-`clinic:analytics` é CustomEvent local, sem rede. A futura integração deve exigir consentimento revisado. Escolher GA4 direto ou GTM, nunca duplicar. Não enviar URLs completas, referrer, informações pessoais ou de saúde. Clique em WhatsApp é intenção, não consulta confirmada.
-
-Sem segredos no frontend nem entrada clínica. CSP limita terceiros e iframes, mas permite scripts inline do framework; a limitação está no relatório. Novos formulários/mídia exigem revisão de CSP, consentimento, política e testes. Confirmar logs e retenção com a hospedagem real.
-
-Rollback: selecionar versão anterior salva, manter acesso apropriado e verificar a página. Alterar domínio ou dados exige repetir validações de indexação e conteúdo.
+`build:hostinger` chama `npm run build`; `start:hostinger` chama `npm start`. São aliases de compatibilidade, sem outro formato de saída.
