@@ -1,0 +1,71 @@
+{
+  "measuredAt": "2026-09-01T23:27:17.342Z",
+  "scope": "Local build bytes and contrast; not Lighthouse or field Core Web Vitals",
+  "html": {
+    "bytes": 74098,
+    "gzip": 11909
+  },
+  "enhancement": {
+    "bytes": 2932,
+    "gzip": 1150
+  },
+  "assets": [
+    {
+      "file": "Icon-Du9TqpuN.js",
+      "bytes": 1046,
+      "gzip": 640
+    },
+    {
+      "file": "framework-XU8gKkFC.js",
+      "bytes": 189752,
+      "gzip": 59015
+    },
+    {
+      "file": "index-BCbgxiZk.js",
+      "bytes": 80840,
+      "gzip": 24361
+    },
+    {
+      "file": "index-OmGNZqI_.css",
+      "bytes": 20937,
+      "gzip": 5037
+    },
+    {
+      "file": "layout-segment-context-C2mBoQKC.js",
+      "bytes": 288,
+      "gzip": 228
+    },
+    {
+      "file": "rolldown-runtime-S-ySWqyJ.js",
+      "bytes": 694,
+      "gzip": 422
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "#ffffff",
+      "bg": "#286d78",
+      "ratio": 5.92
+    },
+    {
+      "fg": "#20343b",
+      "bg": "#faf8f3",
+      "ratio": 12.25
+    },
+    {
+      "fg": "#50646a",
+      "bg": "#faf8f3",
+      "ratio": 5.87
+    },
+    {
+      "fg": "#faf8f3",
+      "bg": "#205862",
+      "ratio": 7.51
+    },
+    {
+      "fg": "#5d574c",
+      "bg": "#e5ded0",
+      "ratio": 5.35
+    }
+  ]
+}

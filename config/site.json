@@ -1,0 +1,15 @@
+{
+  "publication": { "mode": "preview", "canonicalOrigin": null, "approvedAt": null, "privateCareReconfirmed": false, "legalReviewed": false, "allowedAlternateHosts": [] },
+  "professional": { "name": "Dra. Rosimara Franco", "description": "Atendimento pediátrico", "years": "Mais de 20 anos", "children": 5, "crm": null, "rqePediatrics": null, "rqeAllergy": null, "ageRange": null },
+  "practice": { "brand": "Dra. Rosimara Franco", "location": "Consultório Medico", "street": "Estrada Raul Veiga, 500, sala 709", "district": "Alcântara", "city": "São Gonçalo", "state": "RJ", "postalCode": "24710-480", "country": "BR", "phone": "+55 21 98548-7650", "phoneLink": "+5521985487650", "model": "Atendimento particular, mediante agendamento", "medicalClinicConfirmed": false, "openingHours": null, "geo": null, "payments": null, "cancellationPolicy": null, "parking": null, "accessibility": null },
+  "links": { "whatsapp": "https://wa.me/5521985487650?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20o%20agendamento%20de%20uma%20consulta%20com%20a%20Dra.%20Rosimara%20Franco.%20Poderia%20me%20informar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F", "directions": "https://www.google.com/maps/search/?api=1&query=Dra.+Rosimara+Franco+Estrada+Raul+Veiga+500+sala+709+Alcantara+Sao+Goncalo+RJ", "officialMaps": null, "instagram": null, "youtube": null, "email": null },
+  "services": { "consultation": true, "routine": false, "development": false, "parentGuidance": false, "allergy": false, "allergyPresentationApproved": false },
+  "assets": { "portrait": null, "office": null, "officialLogo": null, "officialFavicon": null, "openGraph": null },
+  "reviews": [],
+  "video": null,
+  "medicalReview": { "reviewer": null, "reviewedAt": null, "whatToBring": null, "emergencyGuidance": null },
+  "analytics": { "provider": null, "measurementId": null, "consentImplementationApproved": false },
+  "searchConsoleVerification": null,
+  "privacy": { "controllerLegalName": null, "hostingRetention": null, "contactRetention": null },
+  "contentUpdated": "2026-09-01"
+}

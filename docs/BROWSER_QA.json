@@ -1,0 +1,44 @@
+{
+  "date": "2026-09-01",
+  "method": "HTML do build em iframe com CSS real e site.js; hidratação do framework excluída apenas do harness",
+  "viewports": [
+    {
+      "frameWidth": 320,
+      "contentWidth": 305,
+      "scrollWidth": 305,
+      "horizontalOverflow": false
+    },
+    {
+      "frameWidth": 390,
+      "contentWidth": 375,
+      "scrollWidth": 375,
+      "horizontalOverflow": false
+    },
+    {
+      "frameWidth": 768,
+      "contentWidth": 753,
+      "scrollWidth": 753,
+      "horizontalOverflow": false
+    },
+    {
+      "frameWidth": 1280,
+      "contentWidth": 1265,
+      "scrollWidth": 1265,
+      "horizontalOverflow": false
+    }
+  ],
+  "mobileMenu": {
+    "expandedOnClick": true,
+    "closedOnEscape": true,
+    "focusReturned": true
+  },
+  "skipLink": {
+    "mainActiveInAccessibilityTree": true
+  },
+  "limitations": [
+    "Sem Lighthouse ou PageSpeed",
+    "Sem teste com NVDA/VoiceOver",
+    "Sem emulação da preferência de movimento do sistema; coberta por teste de código/observador",
+    "Módulo virtual da prévia Vite apresentou falha de importação; runtime público não inspecionado"
+  ]
+}
