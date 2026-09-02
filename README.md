@@ -1,10 +1,12 @@
 # Dra. Rosimara Franco — página institucional
 
-Landing page de agendamento por WhatsApp com HTML no servidor. A versão inicial é **privada para revisão**. Consulte `CONTENT_AND_DATA_PENDING.md` antes de divulgação.
+Landing page de agendamento por WhatsApp com HTML no servidor. A configuração editorial permanece em revisão (`noindex`), embora a instância Sites tenha acesso público. Consulte `CONTENT_AND_DATA_PENDING.md` para as confirmações pendentes.
+
+**Deploy na Hostinger:** siga [HOSTINGER_DEPLOYMENT.md](HOSTINGER_DEPLOYMENT.md). Use o script `build:hostinger`, saída `dist/standalone` e entrada `dist/standalone/server.js` no hPanel.
 
 ## Stack
 
-React 19, TypeScript, Vinext (rotas Next.js App Router), Vite 8 e Worker Cloudflare/Sites. Não havia projeto identificado; foi usado o starter suportado. Dependências e lockfile preservados. Sem banco, formulário, upload, prontuário, agenda interna ou chatbot.
+React 19, TypeScript, Vinext (rotas Next.js App Router) e Vite 8. Dois destinos: Node.js standalone para Hostinger e Worker para Cloudflare/Sites. Dependências e lockfile preservados. Sem banco, formulário, upload, prontuário, agenda interna ou chatbot.
 
 ## Arquivos principais
 
@@ -33,17 +35,28 @@ node scripts/measure-build.mjs
 
 `npm test` testa o build existente: executar build antes depois de alterar código. O build também valida o estado editorial. Preservar `sites()` no Vite.
 
+Para validar o destino Hostinger:
+
+```sh
+npm run build:hostinger
+npm test
+npm run test:hostinger
+npm run start:hostinger
+```
+
+O teste da Hostinger copia o pacote para uma pasta temporária fora do repositório, inicia o servidor e verifica páginas, arquivos estáticos, compressão, cabeçalhos e bloqueio de arquivos internos. Não depende do `node_modules` do projeto.
+
 Para QA em Sites, usar o preview supervisionado. `scripts/prepare-visual-qa.mjs` cria um harness temporário com HTML de produção e CSS real em 320/390/768/1280px, sem hidratação do framework. Remover os arquivos gerados em `public/__qa` antes do build de entrega.
 
 ## Publicar
 
-Destino validado: Cloudflare Workers via Sites. Versionar, gerar build e publicar o mesmo código. URL privada de revisão não é canonical definitiva.
+Versionar, gerar o build do destino e publicar o mesmo código. `npm run build` preserva o destino Cloudflare/Sites; `npm run build:hostinger` gera o pacote autossuficiente Node.js. A URL temporária de hospedagem não é a canonical definitiva.
 
 Definir origem HTTPS sem barra final, query ou fragmento; confirmar CRM, copy, particular, responsável de dados e revisão legal; alterar `publication.mode` para `public`; validar; configurar DNS/TLS e hosts alternativos controlados; publicar; testar 200, 301, canonical, robots e sitemap por HTTP real. O redirecionamento não confia em X-Forwarded-Host.
 
-Em revisão: acesso privado, HTML/HTTP noindex e sitemap vazio. `robots.txt` permite leitura do noindex. No modo público validado: canonical absoluta, indexação e sitemap de quatro URLs ativados juntos. Páginas legais têm canonical própria.
+Em revisão: HTML/HTTP noindex e sitemap vazio. O controle de acesso é definido separadamente na hospedagem. `robots.txt` permite leitura do noindex. No modo público validado: canonical absoluta, indexação e sitemap de quatro URLs ativados juntos. Páginas legais têm canonical própria.
 
-Netlify/Vercel exigem adaptação validada do adapter ou exportação estática. O artefato atual é Worker; não pressupor compatibilidade mudando apenas comandos.
+Netlify/Vercel exigem adaptação validada do adapter ou exportação estática. O pacote Node.js da Hostinger requer execução de servidor; não deve ser publicado como uma pasta de arquivos estáticos.
 
 ## Analytics, segurança e manutenção
 
