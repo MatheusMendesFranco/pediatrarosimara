@@ -1,3 +1,5 @@
+> **Correção posterior:** o verificador desta primeira migração rejeitava standalone nativo, mesmo quando o Next.js concluía o build. O modo passou a ser aceito, empacotado e iniciado corretamente. Evidências em [HOSTINGER_BUILD_FIX.md](HOSTINGER_BUILD_FIX.md). Os resultados abaixo documentam a migração inicial.
+
 # Migração para Next.js nativo — Hostinger
 
 Data: 2 de setembro de 2026. Fonte auditada: `main`, commit GitHub `2ef176c8d89300089555ce0137170a02f8c764ca`, árvore `3c5e6c1f9f81cd18f6204712fa0570a7b9146c3c`. A árvore local foi comparada com a do GitHub antes das alterações; não havia mudanças locais de terceiros.

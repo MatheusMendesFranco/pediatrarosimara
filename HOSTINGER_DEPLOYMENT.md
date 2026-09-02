@@ -1,6 +1,6 @@
 # Hostinger — Next.js nativo
 
-Esta versão usa Next.js de verdade no comando padrão. `npm run build` gera `.next/` com `BUILD_ID`, manifests, páginas HTML, CSS e JavaScript próprios do Next.js. `npm start` executa `next start`. A configuração não depende de `DEPLOY_TARGET`, Vinext ou de copiar/renomear outra pasta para `.next`.
+Esta versão usa Next.js de verdade no comando padrão. `npm run build` gera `.next/` com `BUILD_ID`, manifests, páginas HTML, CSS e JavaScript próprios do Next.js. `npm start` identifica o formato realmente gerado: executa `next start` no modo padrão ou o `server.js` nativo no modo standalone. Não depende de `DEPLOY_TARGET`, Vinext ou de renomear outra pasta para `.next`. O ambiente da hospedagem pode ativar standalone; ambos os formatos são aceitos.
 
 ## Campos do painel
 
@@ -15,7 +15,7 @@ Esta versão usa Next.js de verdade no comando padrão. `npm run build` gera `.n
 | Comando de início, se o painel exibir esse campo | **npm start** |
 | Branch no GitHub | **main** |
 
-No preset Next.js, use a inicialização do próprio framework. Remova qualquer entrada personalizada antiga como `.next/server.js` ou `dist/standalone/server.js`: esses arquivos pertenciam à adaptação anterior.
+No preset Next.js, mantenha a inicialização automática do framework ou `npm start` quando houver esse campo. Não use as entradas antigas `.next/server.js` ou `dist/standalone/server.js`. Quando o host ativar standalone nativo, a entrada emitida pelo Next.js fica em `.next/standalone/server.js` (ou na subpasta do projeto, se houver tracing de monorepo). O build inclui `public` e `.next/static` nesse pacote para preservar os ativos.
 
 **Diretório raiz:** a pasta que contém `package.json`. Na conexão direta com este repositório GitHub, use `/` ou deixe vazio. No ZIP baixado pelo GitHub, use `pediatrarosimara-main` se o painel mostrar essa pasta envolvendo os arquivos. Não duplique o nome da pasta.
 
@@ -23,7 +23,7 @@ No preset Next.js, use a inicialização do próprio framework. Remova qualquer 
 
 - **GitHub conectado:** selecione `main`, sincronize a revisão mais recente e use **Salvar e reimplantar / Save and redeploy**.
 - **ZIP enviado:** baixe um ZIP novo do repositório e substitua o envio anterior. O GitHub não atualiza um arquivo ZIP já enviado ao painel.
-- O log novo deve identificar **Next.js 16.2.6** e terminar com `HOSTINGER_READY: native Next.js in .next/ — start with npm start`.
+- O log novo deve identificar **Next.js 16.2.6** e terminar com `HOSTINGER_READY: native Next.js standard in .next/ — start with npm start` ou a variante `standalone`.
 - Se o log ainda mostrar `vinext build` ou `Generated standalone output in dist/standalone/`, o painel está compilando uma revisão anterior ou um comando diferente de `npm run build` desta versão.
 
 ## Instalação e ambiente
@@ -43,7 +43,7 @@ npm run typecheck
 npm start
 ```
 
-O build valida a configuração editorial e verifica os arquivos reais do Next.js antes de devolver sucesso. Os testes iniciam `npm start`, fazem requisições HTTP e verificam páginas, metadados, links, favicon, script de interações, ativos versionados, gzip, cabeçalhos e bloqueio de arquivos internos.
+O build valida a configuração editorial e verifica os arquivos reais do Next.js antes de devolver sucesso. A verificação aceita os modos padrão e standalone; não exige que `output` esteja ausente. Consulte [a correção do verificador](docs/HOSTINGER_BUILD_FIX.md). Os testes iniciam `npm start`, fazem requisições HTTP e verificam páginas, metadados, links, favicon, script de interações, ativos versionados, gzip, cabeçalhos e bloqueio de arquivos internos.
 
 ## O que foi preservado
 

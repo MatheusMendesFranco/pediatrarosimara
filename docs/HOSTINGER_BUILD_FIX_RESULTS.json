@@ -1,0 +1,48 @@
+{
+  "date": "2026-09-02",
+  "sourceBefore": "e4ee94137f8cff622ee4f5ef2a717d1a2a2919d1",
+  "reproduction": {
+    "command": "NEXT_PRIVATE_STANDALONE=1 npm run build",
+    "nextCompilation": "passed",
+    "oldVerifierExitCode": 1,
+    "oldVerifierError": "Hostinger requires the standard .next build served by next start."
+  },
+  "hostEnvironmentInspected": false,
+  "validation": [
+    {
+      "node": "24.19.0",
+      "mode": "standalone",
+      "buildVerifier": "passed",
+      "testsPassed": 18,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "isolatedPackageHttp": "passed"
+    },
+    {
+      "node": "22.23.2",
+      "mode": "standalone",
+      "build": "passed",
+      "testsPassed": 18,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "isolatedPackageHttp": "passed"
+    },
+    {
+      "node": "22.23.2",
+      "mode": "standard",
+      "build": "passed",
+      "testsPassed": 17,
+      "testsFailed": 0,
+      "testsSkipped": 1,
+      "skipReason": "Standalone-only case; tested in the standalone run"
+    }
+  ],
+  "lint": "passed",
+  "typecheck": "passed",
+  "visualAndEditorialSource": "unchanged",
+  "hostingerSettingsChanged": false,
+  "hostingerDeployment": "not accessed or confirmed",
+  "outputDirectory": ".next",
+  "buildCommand": "npm run build",
+  "startCommand": "npm start"
+}

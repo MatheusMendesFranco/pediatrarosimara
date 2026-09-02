@@ -17,7 +17,7 @@ npm run typecheck
 npm start
 ```
 
-O script de build executa o compilador do Next.js e valida seus manifests. Os testes iniciam o servidor real com `npm start`. Node mínimo 22.13.0; build e servidor validados em 22.23.2 e 24.19.0. Para desenvolvimento: `npm run dev`.
+O script de build executa o compilador do Next.js e valida seus manifests, aceitando saída padrão e standalone nativo ativado pela hospedagem. `npm start` escolhe a entrada correta pelo manifesto gerado. Veja [a correção do verificador](docs/HOSTINGER_BUILD_FIX.md). Os testes iniciam o servidor real com `npm start`. Node mínimo 22.13.0; build e servidor validados em 22.23.2 e 24.19.0. Para desenvolvimento: `npm run dev`.
 
 ## Arquivos principais
 

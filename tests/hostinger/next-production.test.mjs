@@ -2,14 +2,16 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test, { after } from "node:test";
 import { startProductionServer } from "../helpers/production-server.mjs";
+import { readNextRuntime } from "../../scripts/next-runtime.mjs";
 
 const server = await startProductionServer();
 after(() => server.stop());
 
-test("Hostinger receives native Next.js manifests, with no standalone directory disguise", async () => {
+test("Hostinger receives native Next.js manifests in a supported server mode", async () => {
   const runtime = JSON.parse(await readFile(new URL("../../.next/required-server-files.json", import.meta.url), "utf8"));
   assert.equal(runtime.config.distDir, ".next");
-  assert.equal(runtime.config.output, undefined);
+  assert.ok(!runtime.config.output || runtime.config.output === "standalone");
+  assert.ok(["standard", "standalone"].includes((await readNextRuntime()).mode));
   assert.ok((await readFile(new URL("../../.next/BUILD_ID", import.meta.url), "utf8")).trim());
 });
 

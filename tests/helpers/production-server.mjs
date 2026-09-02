@@ -1,10 +1,16 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { createServer } from "node:net";
 
-export async function startProductionServer() {
-  const server = spawn("npm", ["start"], {
-    cwd: new URL("../../", import.meta.url),
-    env: { ...process.env, NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1", PORT: "0" },
+export async function startProductionServer(options = {}) {
+  const reservation = createServer();
+  reservation.listen(0, "127.0.0.1");
+  await once(reservation, "listening");
+  const port = reservation.address().port;
+  await new Promise(resolve => reservation.close(resolve));
+  const server = spawn(options.command || "npm", options.args || ["start"], {
+    cwd: options.cwd || new URL("../../", import.meta.url),
+    env: { ...process.env, NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1", HOSTNAME: "0.0.0.0", PORT: String(port) },
     detached: true,
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -24,7 +30,7 @@ export async function startProductionServer() {
       const timer = setTimeout(() => reject(new Error(`Next.js did not start: ${logs}`)), 15_000);
       const output = chunk => {
         logs += chunk.toString();
-        const match = logs.match(/http:\/\/localhost:(\d+)/);
+        const match = logs.match(/http:\/\/(?:localhost|0\.0\.0\.0|127\.0\.0\.1):(\d+)/);
         if (match && logs.includes("Ready in")) {
           clearTimeout(timer);
           resolve(`http://127.0.0.1:${match[1]}`);

@@ -3,7 +3,8 @@ import site from "./config/site.json";
 import { securityHeaders } from "./lib/http-policy.mjs";
 
 const nextConfig: NextConfig = {
-  // Native Next.js output. Hostinger's Next.js preset runs this with next start.
+  // Keep native .next output. The host may enable Next.js standalone through
+  // its environment; build verification and npm start support both modes.
   distDir: ".next",
   poweredByHeader: false,
   compress: true,
